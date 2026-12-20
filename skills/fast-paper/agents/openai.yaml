@@ -1,0 +1,7 @@
+interface:
+  display_name: "Fast Paper 快科研（偏置归纳）"
+  short_description: "两级赛道选择 + 偏置归纳，把极简改动快速升维成顶会 Pitch 与 MVE 实验"
+  default_prompt: "使用 $fast-paper 帮我快速构思顶会论文：先选择 AI 论文大类和子类，再通过偏置归纳将最小改动升维为高直觉故事线。"
+
+policy:
+  allow_implicit_invocation: true

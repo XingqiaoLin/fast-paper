@@ -1,0 +1,16 @@
+{
+  "name": "fast-paper",
+  "displayName": "Fast Paper (偏置归纳快科研)",
+  "version": "0.1.0",
+  "description": "Fast-research skill that turns minimal engineering deltas into top-tier AI paper pitches via two-stage track selection and biased human-intuition induction.",
+  "author": {
+    "name": "Xingqiao Lin",
+    "url": "https://github.com/XingqiaoLin"
+  },
+  "repository": "https://github.com/XingqiaoLin/fast-paper",
+  "suggestedPrompts": [
+    "我要用 fast-paper 构思一篇顶会论文，先让我选赛道",
+    "我只加了一个 memory / cache 模块，帮我做偏置归纳并输出 1 页 Pitch",
+    "我是 Embodied AI (VLA / WAM / RUA) 方向，帮我把一个简单改动包装成高直觉故事线"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "fast-paper",
+  "version": "0.1.0",
+  "description": "Fast-research skill for transforming minimal engineering tricks into top-tier AI conference narratives through two-stage track selection and biased induction.",
+  "author": {
+    "name": "Xingqiao Lin",
+    "url": "https://github.com/XingqiaoLin"
+  },
+  "homepage": "https://github.com/XingqiaoLin/fast-paper#readme",
+  "repository": "https://github.com/XingqiaoLin/fast-paper",
+  "license": "MIT",
+  "keywords": ["research", "paper-writing", "ideation", "embodied-ai", "vla", "wam", "rua", "llm-agent", "ai4science"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Fast Paper 快科研",
+    "shortDescription": "两级赛道选择 + 偏置归纳引擎：把极简工程改动快速升维为顶会叙事与最小实验闭环。",
+    "longDescription": "反冗长合规流架构的快科研技能。先进行两级 AI 论文大类与细分方向选择（如 Embodied AI 下的 VLA / WAM / RUA），再通过人类直觉锚定、学术命名升维与弱点柔道反杀，快速输出 Title、4 句摘要、Overview 图蓝图与 3+1 最小消融清单。",
+    "developerName": "Xingqiao Lin",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "启动 $fast-paper，先让我选择 AI 论文大类和细分赛道。",
+      "用 $fast-paper 把我的简单代码改动通过偏置归纳写成顶会 Pitch 卡片。"
+    ]
+  }
+}
