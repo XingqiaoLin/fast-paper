@@ -1,116 +1,112 @@
-# Domain-Specific Biased Induction Playbook (各赛道专属直觉杀器)
+# Domain-Specific Fast-Paper Playbook (全赛道 2026 前沿极简杀招库)
 
-Consult ONLY the section matching the user's chosen sub-track in **Step 2–5**.
+Every candidate below obeys **15-line engineering ceiling × 2025–2026 frontier ×
+serious universal intuition × razor-sharp 1-line headline** (`让模型学会 XXX` OR
+`基于 XXX 的...`). Keep outputs equally concise.
 
 ---
 
 ## 1. Embodied AI & Robotics
 
 ### 1A. VLA (Vision-Language-Action)
-- **Favorite Human Intuitions**: *Muscle memory + deliberate recovery (知错能改)*, *error notebook (错题本)*, *tactile reflex vs. semantic intent*, *proprioceptive grounding*.
-- **High-Yield Simple Deltas**:
-  - Failure-slice resets + progress conditioning token (recovery without extra fault detector).
-  - Episodic failure/success memory bank retrieved by visual embedding similarity.
-  - Action-chunk consistency / entropy gating to trigger slow VLM re-query only on slip.
-- **Smoking-Gun Diagnostic Plot**: 2D/3D latent manifold trajectory showing a perturbed rollout initially drifting into a red "failure basin" and bending smoothly back into the green "success manifold" once the hook activates.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just DAgger / naive negative-data filtering / prompt engineering?"*
-  - *Counter + Control*: Show `Naive Failure SFT` fails or collapses (learns bad actions!), whereas your progress/slice/conditioning anchor turns negative trajectories into directional recovery gradients.
+- **让模型学会在动作漂移后自我纠偏** — Collect failed rollout slices and condition test-time inference on constant high-value token `v=1.0`, zero extra fault detector (~20 lines).
+- **基于局部回溯重置的 VLA 鲁棒操作** — When gripper slip or visual surprise spikes, rewind action chunking to last stable keyframe anchor and re-sample (~15 lines).
+- **Smoking-Gun Plot**: Latent trajectory curve showing perturbed rollout bending back from failure basin into success manifold.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just DAgger / naive negative-data filtering?"* -> Control: `Naive Failure SFT` (proving raw failure data hurts, while conditioned recovery lifts success).
 
 ### 1B. WAM (World Action Models)
-- **Favorite Human Intuitions**: *Mental simulation economy (大脑不会逐像素 4K 渲染物理)*, *affordance-centric imagination*, *predictive error surprise*, *fast motor execution backed by sparse causal foresight*.
-- **High-Yield Simple Deltas**:
-  - Caching or skipping video-diffusion latent frames during quasi-static motion segments.
-  - Masking background pixels / weighting future latent loss strictly on robot-object contact regions.
-  - Decoupling video-imagination cadence (low Hz) from action-chunk execution cadence (high Hz) via a tiny conditioning bridge.
-- **Smoking-Gun Diagnostic Plot**: Latency vs. Success Pareto curve + attention/gradient heatmap proving compute concentrates on end-effector/object interaction rather than static background walls.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just standard diffusion feature caching / TeaCache / lowering FPS?"*
-  - *Counter + Control*: Compare against `Uniform Step Skipping / Fixed Stride Cache`; show physical contact transitions collapse under uniform skipping while your contact/surprise-gated trigger preserves physics.
+- **让模型学会只推演关键接触瞬间** — Cache static video-world latent frames during free-space approach and trigger full denoising strictly during object contact (~20 lines).
+- **基于物理状态差分的 WAM 推理加速** — Skip redundant future video-frame prediction when predicted latent state-delta falls below threshold (~15 lines).
+- **Smoking-Gun Plot**: Control frequency (Hz) vs. Task Success Pareto frontier + compute allocation concentrated on contact frames.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just uniform step skipping or TeaCache?"* -> Control: `Uniform Stride Caching` at matched FLOPs (showing contact tasks fail under uniform skipping).
 
 ### 1C. RUA (Robot-Use Agents / Code-as-Policy)
-- **Favorite Human Intuitions**: *Apprentice engineer with a lab notebook (把机器人当真实物理工作台而非纯代码沙盒)*, *closed-loop sanity checks before committing hardware torque*, *procedural skill consolidation from past crashes*.
-- **High-Yield Simple Deltas**:
-  - Persistent ROS 2 failure-signature memory (mapping API/sensor failure traces to repaired code patterns).
-  - Pre-execution dry-run / kinematics sanity verifier before hardware actuation.
-  - Adaptive observation budget (compressing redundant camera/topic logs into state-change diffs).
-- **Smoking-Gun Diagnostic Plot**: Step-by-step execution trace showing naive RUA looping blindly on a collision/timeout error vs. RUA + episodic skill memory self-patching on attempt 2, plus normalized compute/latency fairness audit.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just Reflexion / standard coding-agent retry on ROS 2?"*
-  - *Counter + Control*: Compare against `Unconstrained Text Reflexion`; show physical embodiment breaks pure text reflection (state drift + hardware irreversibility) unless grounded by physical state-diff / safety-invariant checks.
+- **让模型学会记住物理执行教训** — Store ROS 2 hardware failure signatures and repaired control patches in a lightweight JSON/embedding memory retrieved before new scripts (~20 lines).
+- **基于物理边界预检的具身代码智能体** — Insert a 10-line kinematics/workspace-bounds dry-run verifier before dispatching agent-written robot commands (~15 lines).
+- **Smoking-Gun Plot**: Closed-loop recovery rate over sequential tasks + normalized execution budget audit.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just Reflexion on ROS 2?"* -> Control: `Pure Text Reflexion` (showing ungrounded text reflection loops fail on physical state/hardware drift).
 
 ### 1D. Manipulation & Sim2Real RL
-- **Favorite Human Intuitions**: *Blindfolded tactile adaptation*, *domain-invariant motor primitives*, *controlled micro-perturbation inoculation*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just standard domain randomization / residual RL?"*
-  - *Counter + Control*: Compare against equal-budget `Uniform Domain Randomization`.
+- **基于隐空间微扰不变性的灵巧操作迁移** — Add tiny tactile/visual feature perturbation consistency during lightweight adaptation without massive domain randomization (~20 lines).
+- **Fatal Reviewer #2 Objection**: *"Isn't this just standard Domain Randomization?"* -> Control: `Equal-Budget Uniform DR`.
 
 ---
 
 ## 2. LLM Reasoning, Agents & Post-Training
 
 ### 2A. Agentic Workflows & Computer-Use
-- **Favorite Human Intuitions**: *Procedural vs. episodic memory*, *working-memory scratchpad hygiene*, *apprentice-to-expert skill crystallization*.
-- **High-Yield Simple Deltas**: Distilling successful/failed tool traces into compact reusable state-action rules; dynamic context pruning based on trajectory phase; lightweight rollback checkpoints before destructive tool calls.
-- **Smoking-Gun Plot**: Token consumption vs. horizon length curve showing flat/sublinear context growth without accuracy decay.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just RAG over past trajectories / standard Reflexion?"*
-  - *Counter + Control*: `Raw Trajectory RAG` row (proving raw trace injection bloats context and degrades accuracy compared to distilled/gated memory).
+- **让模型学会沉淀可执行避坑规则** — Distill repeated multi-step tool failures into compact conditional guard rules instead of appending raw trajectory logs (~20 lines).
+- **基于状态差分压缩的长程智能体控制** — Replace full DOM/terminal history with minimal state-change diffs across steps (~15 lines).
+- **Smoking-Gun Plot**: Context token usage vs. horizon length staying flat without accuracy drop.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just trajectory RAG / Reflexion?"* -> Control: `Raw Trajectory RAG` (proving raw trace injection bloats context and adds noise).
 
 ### 2B. Test-Time Scaling & RLVR Reasoning
-- **Favorite Human Intuitions**: *Cognitive budget allocation (知道什么时候该停笔)*, *System-1 intuition vs. System-2 check*, *recognizing dead-end proof paths early*.
-- **Smoking-Gun Plot**: Accuracy vs. Thinking Tokens Pareto frontier across easy/medium/hard splits.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just length penalty / early stopping by confidence?"*
-  - *Counter + Control*: Compare against `Fixed Token Budget` and `Naive Length Penalty` (showing they amputate genuinely hard problems while your signal selectively trims redundant verification).
+- **让模型学会在恰当时刻终止冗余推理** — Monitor step-level entropy/answer stability during CoT and halt generation upon early convergence (~15 lines).
+- **基于关键分叉回溯的推理预算分配** — Branch/resample only at high-entropy reasoning tokens while greedily decoding routine steps (~20 lines).
+- **Smoking-Gun Plot**: Accuracy vs. Thinking Tokens Pareto curve across easy/hard difficulty bins.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just fixed length truncation / naive confidence early-exit?"* -> Control: `Fixed Token Budget` & `Naive Length Penalty`.
 
 ### 2C. Memory, RAG & Context Engineering
-- **Favorite Human Intuitions**: *Ebbinghaus active forgetting*, *causal vs. coincidental memory*, *gist-first recall*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just BM25 + summary?"* -> Compare against equal-token `FIFO / Summary Baseline`.
+- **让模型学会主动遗忘低效历史记忆** — Decay and evict stored memory items based on downstream retrieval utility rather than recency alone (~15 lines).
+- **Fatal Reviewer #2 Objection**: *"Isn't this just LRU / FIFO + summary?"* -> Control: `Equal-Capacity FIFO / Summary`.
 
 ### 2D. Alignment, Steering & Efficiency
-- **Favorite Human Intuitions**: *Surgical neuromodulation vs. lobotomy*, *activation-space intent compass*, *sparse critical circuit preservation*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just standard probing/steering vector / magnitude pruning?"* -> Compare against `Random / Uniform Direction` and `SFT Baseline`.
+- **基于激活空间差分引导的零训练对齐** — Compute layer activation difference on a small contrastive pair set and inject `h + α·v` via forward hook (~15 lines).
+- **Fatal Reviewer #2 Objection**: *"Isn't this just standard steering vectors / prompting?"* -> Control: `Few-Shot System Prompt` & `Random Direction`.
 
 ---
 
 ## 3. Multimodal & Computer Vision
 
 ### 3A. MLLM & Visual Reasoning
-- **Favorite Human Intuitions**: *Visual fixation / saccadic eye-movements (人眼先看全局再盯局部细节)*, *mental canvas sketching before answering*.
-- **Smoking-Gun Plot**: Crop/attention overlay on hard spatial/chart benchmarks showing failure when forced to rely on language priors vs. recovery upon visual re-fixation.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just zoom-in cropping / high-res tiling?"* -> Compare against `Uniform High-Res Grid` under matched visual token budget.
+- **让模型学会先定位细节再做视觉推理** — Trigger high-resolution local crop re-inspection solely on high-entropy visual regions while keeping global context coarse (~20 lines).
+- **基于背景对照扣减的视觉幻觉抑制** — Subtract logits computed on a masked/blank-image baseline at inference to cancel pure language-prior guessing (~15 lines).
+- **Smoking-Gun Plot**: Attention/crop map + hallucination rate vs. visual token budget.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just VCD / uniform high-res tiling?"* -> Control: `Uniform Tiling / Standard VCD` at matched visual token count.
 
 ### 3B. Image / Video Diffusion & Flow Matching
-- **Favorite Human Intuitions**: *Painter's coarse-to-fine brushstroke economy*, *temporal object permanence*.
-- **Smoking-Gun Plot**: FLOPs/step allocation map across spatial regions or timesteps + FVD/VBench consistency comparison.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just DeepCache / TaylorSeer / uniform step reduction?"* -> Compare at matched NFE against uniform step reduction.
+- **基于时序静态缓存的流匹配视频加速** — Reuse previous-step latent features in low-motion spatial patches while full-computing dynamic regions (~15 lines).
+- **让模型学会在生成中段纠偏构图** — When mid-step cross-attention alignment drifts, add minimal noise back a few steps and re-steer (~15 lines).
+- **Smoking-Gun Plot**: Compute FLOPs heatmap over frames + VBench/FVD at matched NFE.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just TeaCache / uniform step reduction?"* -> Control: `Equal-NFE Uniform Step Reduction`.
 
 ### 3C. 3D / 4D Spatial & Autonomous Driving
-- **Favorite Human Intuitions**: *Mental rotation / allocentric-to-egocentric binding*, *defensive driving counterfactual anticipation*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just multi-view data augmentation?"* -> Show out-of-distribution viewpoint/occlusion split.
+- **基于关键风险瞬间的端到端驾驶重聚焦** — Keep sparse temporal tokens in routine cruising and trigger dense multi-view re-computation only under occlusion/interaction spikes (~20 lines).
+- **Fatal Reviewer #2 Objection**: *"Isn't this just keyframe subsampling?"* -> Control: `Fixed-Rate Keyframe Sampling` on long-tail corner-case splits.
 
 ---
 
 ## 4. AI4Science
 
 ### 4A. Molecular Design & Drug Discovery
-- **Favorite Human Intuitions**: *Medicinal chemist's SAR (Structure-Activity Relationship) intuition*, *scaffold anchoring with pharmacophore conflict pruning*, *multi-objective Pareto compromise rather than single-metric obsession*.
-- **Smoking-Gun Plot**: Chemical space / scaffold diversity vs. multi-property success rate (showing baselines collapse onto high-score unsynthesizable hacks while your hook preserves synthetic accessibility + QED + potency).
-- **Fatal Reviewer #2 Objection**: *"Isn't this just reward-weighted filtering / standard multi-objective RL?"*
-  - *Counter + Control*: Compare against `Linear Scalarized RL / Rejection Sampling` at equal oracle calls.
+- **让模型学会避开不可合成高分死角** — Keep a small negative memory of high-score but unsynthesizable generated scaffolds and apply lightweight repulsion during decoding (~20 lines).
+- **基于多目标折中流形的分子先导优化** — Steer generation along balanced Pareto improvement vectors instead of scalarized single-metric gradients (~15 lines).
+- **Smoking-Gun Plot**: Multi-property success vs. synthetic accessibility / scaffold diversity (showing baselines collapse onto metric-hacked junk).
+- **Fatal Reviewer #2 Objection**: *"Isn't this just reward-weighted filtering / scalarized RL?"* -> Control: `Equal-Oracle Rejection Sampling / Linear Scalarized RL`.
 
 ### 4B. Protein & Biomolecular Engineering
-- **Favorite Human Intuitions**: *Conformational ensemble breathing (蛋白质不是刚体雕塑)*, *co-evolutionary residue dialogue*.
-- **Fatal Reviewer #2 Objection**: *"Does this actually beat simple ESM/backbone fine-tuning on held-out clusters?"* -> Enforce sequence-identity cluster split (`<30%` / `<40%` seq ID) in the 3+1 table.
+- **让模型学会途中自我纠偏** — During Boltz/AF3 co-folding diffusion, detect mid-trajectory steric clashes or confidence drops and backtrack a few steps (~15 lines).
+- **基于背景对比引导的蛋白结合体设计** — Run ESM3/Boltz inference alongside an unrelated decoy protein and subtract decoy activations/logits to suppress promiscuous high-score traps (~15 lines).
+- **让模型学会区分真稳态与脆弱幻觉** — Apply tiny coordinate perturbation to high-score predicted complexes and rerun final steps to test equilibrium snap-back (~10 lines).
+- **Smoking-Gun Plot**: Clash/RMSD recovery trajectory or decoy-separated specificity distribution across `<30%` sequence-identity held-out clusters.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just running multiple random seeds or naïve filtering?"* -> Control: `Equal-NFE Multi-Seed Best-of-N` on `<30%` seq-ID splits.
 
 ### 4C. Materials, PDE & AI Scientist Loops
-- **Favorite Human Intuitions**: *Falsification-first scientific method (波普尔证伪经济性)*, *physical conservation invariant anchoring*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just standard PINN residual loss / random LLM brainstorming?"* -> Show long-horizon energy/mass drift curve or discovery-per-experiment efficiency curve.
+- **基于物理守恒投影的长程 PDE 稳定推演** — Every N rollout steps, project neural-operator predictions back onto exact conservation invariants with zero retraining (~15 lines).
+- **让模型学会优先证伪高风险科学假设** — Rank candidate AI-scientist experiments by expected falsification per lab-cost rather than raw novelty score (~20 lines).
+- **Smoking-Gun Plot**: Long-horizon mass/energy conservation drift curve or discovery hit rate per experimental budget.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just standard PINN residual loss / random LLM ideation?"* -> Control: `Post-hoc Smoothing` / `Unconstrained Hypothesis Search` at equal oracle calls.
 
 ---
 
-## 5. Core ML & Inference Systems
+## 5. Core ML, Representation & Systems
 
 ### 5A. Inference Systems & Speculative Decoding
-- **Favorite Human Intuitions**: *Information-theoretic triage*, *heavy-head vs. light-tail routing*.
-- **Smoking-Gun Plot**: Throughput (tok/s) vs. downstream reasoning accuracy (not just perplexity!) under matched VRAM.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just H2O / StreamingLLM / standard speculative decoding?"* -> Compare at matched KV memory budget or batch size on reasoning benchmarks where naive eviction breaks.
+- **基于未来贡献度的自适应 KV 缓存保留** — Evict KV entries by downstream token uncertainty/entropy impact rather than raw cumulative attention magnitude (~20 lines).
+- **Smoking-Gun Plot**: Throughput (tok/s) vs. long-context reasoning accuracy (beyond perplexity) at matched VRAM.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just H2O / StreamingLLM?"* -> Control: `H2O / Sliding Window` at identical KV budget on multi-step reasoning tasks.
 
 ### 5B. Data-Centric, Synthetic Data & Continual Learning
-- **Favorite Human Intuitions**: *Epistemic immune system against inbreeding (防止合成数据近亲繁殖退化)*, *difficulty-calibrated curriculum*.
-- **Fatal Reviewer #2 Objection**: *"Isn't this just perplexity filtering?"* -> Show multi-generation collapse curve comparing your selection criterion against `Perplexity Filtering` and `Random Mixing`.
+- **基于跨模型分歧的高价值合成数据筛选** — Select synthetic training samples by disagreement between target and reference checkpoints rather than raw perplexity (~15 lines).
+- **Smoking-Gun Plot**: Multi-generation performance curve showing baselines collapsing while selective mixing stays stable.
+- **Fatal Reviewer #2 Objection**: *"Isn't this just perplexity filtering?"* -> Control: `Perplexity Filtering` & `Random Mixing` at equal token count.

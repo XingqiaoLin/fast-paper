@@ -4,14 +4,23 @@
 
 针对现有大型科研 Skill（如强制多轮 preflight、十几个子 Skill 互调、早期过强合规审查的框架）**太重、防御性太强、容易扼杀灵感**的问题，`Fast Paper` 反其道而行之：
 
-- **前 95% 全力做「偏置归纳（Biased Induction）」**：先选大类与细分方向，再把极简的工程改动（加个 memory、固定一个 token、加个 cache、切一段轨迹）强行锚定到高辨识度的**人类直觉**上，完成顶会级命名、弱点柔道反杀与 Overview 图设计。
-- **最后 5% 才放行「60 秒 Reviewer #2 磨刀石」**：只负责守住底线（**不造假数据、不虚构指标**）并给出一句防反杀对照实验，绝不在起步阶段浇冷水。
+- **前 95% 全力做「偏置归纳（Biased Induction）」**：两级选定赛道后，将极简的工程改动（10–30 行推理脚本、前向 hook、轻量 memory 或测试时触发器）锚定到**严肃、学术且一眼能懂的认知/物理直觉**上，快速完成顶会级命名、弱点反杀与最小实验闭环。
+- **最后 5% 才放行「60 秒 Reviewer #2 磨刀石」**：守住底线（**不造假数据、不虚构指标**）并给出一行同等算力/数据的防反杀对照实验。
 
 ---
 
-## 核心特性：两级赛道选择器 (Two-Stage Track Selection)
+## 核心准则（Calibration Rules）
 
-使用时不需要自己写长篇背景，Skill 会按两级菜单收敛：
+1. **工程极简（~15 行上限）**：默认只构思周末可落地的推理/轻量微调改动，不无端堆叠重训大模型或复杂工程流水线。
+2. **概念极新（2025–2026 前沿）**：全赛道直接贴齐当前最新范式（VLA / WAM / RUA、RLVR / Computer-Use、Visual CoT / Video Flow、Boltz / AF3 / ESM3、自适应 KV / 合成数据防退化）。
+3. **直觉严肃且普世**：能直接写进 NeurIPS / ICML / Nature Computational Science 摘要的科学/认知直觉——既不用油腻口语段子，也不堆砌冷僻黑话。
+4. **候选一句话锋利输出**：每个方向选项固定二选一（越短越锋利）：
+   - `让模型学会 [核心直觉能力]`
+   - `基于 [极简新机制] 的 [当前赛道任务]`
+
+---
+
+## 两级赛道选择器 (Two-Stage Track Selection)
 
 1. **先选大类（Stage 1）**：
    - `1` Embodied AI & Robotics（具身智能与机器人）
@@ -20,25 +29,19 @@
    - `4` AI4Science（科学智能）
    - `5` Core ML, Representation & Systems（基础机器学习与推理系统）
    - `6` Custom / Cross-Domain（自定义交叉方向）
-2. **再在大类里挑细分赛道（Stage 2）**：
-   例如选择 `1. Embodied AI` 后，会进一步聚焦到并直接给出各方向的**当前审稿靶子（Paradigm Blind Spot）**：
-   - **VLA** (Vision-Language-Action)
-   - **WAM** (World Action Models)
-   - **RUA** (Robot-Use Agents / Code-as-Policy)
-   - **Manipulation & Sim2Real RL**
-3. **快速跳过**：如果你的提问里已经直接写了赛道和改动（例如 *"我在做 WAM 的特征缓存，帮我水一篇"*），Skill 会自动锁定赛道并直接进入**偏置归纳引擎**。
+2. **再在大类里挑细分赛道（Stage 2）**（附带当前审稿靶子）：
+   例如选择 `1. Embodied AI` 后展开 **VLA / WAM / RUA / Manipulation & Sim2Real**；选择 `4. AI4Science` 后展开 **Molecular Design / Protein (Boltz, AF3, ESM3) / Materials, PDE & AI Scientist**。
+3. **快速跳过**：提问里已带方向和改动时，自动锁定赛道直出 Pitch。
 
 ---
 
 ## 输出产物：1 页高密度 Pitch 卡片
 
-每次运行直接产出可拿来讨论/画图/开跑的最小闭环，不浪费 Token 写八股文：
-
-1. **3 个人类直觉锚点候选**（认知 / 几何流形 / 生物控制反射三象限任选其一，含 Baseline 病理命名 + 三段式学术黑话 + 劣势柔道反杀）
-2. **3 个 Title 候选 + 4 句顶会摘要模板**
-3. **Figure 1 / Overview 三栏蓝图**（Data/Failure Engine → 无侵入核心 Hook + 直觉示意图 → 闭环推理）
+1. **偏置归纳锚点**：严肃人类/物理直觉 + Baseline 病理命名 + 弱点反杀
+2. **3 个候选标题 + 4 句顶会摘要骨架**
+3. **Overview 三栏图结构**（问题/数据引擎 → 冻结主干 + 1 个轻量 Hook + 直觉流形图 → 闭环输出）
 4. **MVE 最小实验闭环**：1 张“一图杀敌”直觉验证图 + `3+1` 最小消融表
-5. **60 秒 Reviewer #2 保险丝**：最致命的 *"Isn't this just X?"* 追问 + 1 句反杀 + 1 行对照实验
+5. **60 秒 Reviewer #2 磨刀石**：最致命的 *"Isn't this just X?"* 追问 + 1 句对照反杀
 
 ---
 
@@ -52,13 +55,13 @@ fast-paper/
 ├── README.md
 └── skills/
     └── fast-paper/
-        ├── SKILL.md                         # 极简主流程（无前置官僚税）
+        ├── SKILL.md                         # 主流程与校准铁律
         ├── agents/openai.yaml               # Codex 调用元数据
         └── references/
-            ├── tracks.md                    # 两级赛道树与各方向审稿靶子
-            ├── intuition_motifs.md          # 人类直觉母题库（工程改动 -> 认知/物理隐喻）
-            ├── naming_and_judo.md           # 顶会黑话词典 + 劣势反杀表 + 摘要/MVE模板
-            └── domain_angles.md             # 各大类（含 VLA/WAM/RUA 等）专属直觉杀器与审稿追问
+            ├── tracks.md                    # 两级赛道树与各方向痛点靶子
+            ├── intuition_motifs.md          # 严肃直觉母题库（工程改动 -> 认知/物理原理）
+            ├── naming_and_judo.md           # 顶会学术命名、弱点反杀表与 Pitch 模板
+            └── domain_angles.md             # 全赛道 2026 前沿极简杀招库
 ```
 
 ---
@@ -99,11 +102,11 @@ cp -R fast-paper/skills/fast-paper ~/.claude/skills/fast-paper
   ```text
   用 fast-paper 帮我构思一篇新论文，先让我选方向。
   ```
-- 带改动直出 Pitch（例如 Embodied AI - VLA）：
+- 指定大类/细分方向从零脑暴：
   ```text
-  用 fast-paper：我在 VLA 里只加了个失败轨迹切片和推理时固定高分 token v=1.0，帮我偏置归纳成 NeurIPS 故事线，并给 3+1 最小消融表。
+  用 fast-paper 跑一下 AI4Science -> Protein，给我 3 个极简工程 × 最新概念的点子。
   ```
-- 带改动直出 Pitch（例如 Embodied AI - WAM / RUA）：
+- 带改动直出 Pitch（例如 Embodied AI - VLA / WAM / RUA）：
   ```text
-  用 fast-paper：我是 RUA 方向，只是在 ROS 2 报错后把失败日志存进 memory 让 agent 下次别再撞墙，怎么包装才不像普通 Reflexion？
+  用 fast-paper：我在 VLA 里只加了个失败轨迹切片和推理时固定高分 token v=1.0，帮我做偏置归纳并输出 1 页 Pitch 卡片。
   ```

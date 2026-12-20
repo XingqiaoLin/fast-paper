@@ -1,55 +1,49 @@
-# Human Intuition Motifs Library (碰瓷人类直觉母题库)
+# Human Intuition Motifs Library (严肃且直觉的偏置归纳母题库)
 
-Use this lookup table in **Step 3** to map a plain, cheap engineering delta onto
-high-status cognitive, pedagogical, biological, or physical intuitions.
+Use this lookup table in **Step 3** to lift a ~15-line engineering delta onto a
+**serious, universally intuitive** cognitive, scientific, or physical principle.
+Forbid both colloquial slang/jokes and obscure niche jargon.
+
+Every motif pairs two razor-sharp 1-line framing choices (**pick ONE**, OR):
+- **A**: `让模型学会 [核心直觉能力]`
+- **B**: `基于 [极简机制] 的 [赛道核心任务]`
 
 ---
 
-## Motif Matrix: Engineering Delta -> Human Intuition
+## Motif Matrix: ~15-Line Delta -> Serious Intuition
 
-### 1. Added a Buffer / Cache / Replay / Failed Log (加了个 Memory 或错题本)
-- **Pedagogical Motif ("错题本 / Deliberate Practice")**:
-  - *Hook*: Humans don't throw away failed exams; they build an error notebook and re-practice strictly from the slip point onward.
-  - *Disease in Baselines*: *Success-Only Myopia* / *Open-Loop Amnesia*.
-  - *Academic Translation*: Failure-Driven Experience Consolidation / Contrastive Error Replay / Episodic Recovery Memory.
-- **Neuroscience Motif ("海马体巩固 / Sleep Replay")**:
-  - *Hook*: Biological brains consolidate sparse salient episodes offline without overwriting core motor cortex weights.
-  - *Academic Translation*: Non-Parametric Episodic Consolidation / Hippocampal-Cortical Dual-Memory Gating.
+### 1. Mid-Trajectory Rewind / Retry / Error Buffer (途中回退 / 失败记忆)
+- **Intuition Principle**: Complex spatial or reasoning tasks require **mid-course error correction**; humans backtrack from local misalignment rather than compounding an early mistake irreversibly to the end.
+- **1-Line Headlines**: `让模型学会途中自我纠偏` OR `基于轨迹回溯/失败记忆的 [领域任务]`
+- **Baseline Pathology**: *Irreversible Error Lock-In* / *Open-Loop Amnesia*.
+- **Academic Translation**: Confidence-Triggered Backtracking / Failure-Driven Recovery Conditioning.
 
-### 2. Added a Fixed Token / Prompt / Scalar Conditioning (硬塞了一个 Token 或固定常数)
-- **Cognitive Control Motif ("心理锚点 / Goal-Directed Attention")**:
-  - *Hook*: When humans stumble mid-action, a persistent mental goal cue overrides panic and steers motor execution back on track.
-  - *Disease in Baselines*: *Goal-Drift Under Perturbation*.
-  - *Academic Translation*: Constant High-Value Conditioning / Goal-Manifold Steering / Test-Time Intent Anchoring.
-- **Control Theory Motif ("吸引子流形 / Restoring Force")**:
-  - *Hook*: Like a physical potential well pulling a perturbed pendulum back toward equilibrium.
-  - *Academic Translation*: Manifold-Returning Conditioning / Potential-Field Policy Stabilization.
+### 2. Contrastive / Decoy Subtraction at Test Time (背景对照减法)
+- **Intuition Principle**: True recognition is **differential specificity**—measuring signal preference over an unrelated background rather than optimizing raw uncalibrated affinity.
+- **1-Line Headlines**: `让模型学会区分真实信号与伪高分` OR `基于背景对比引导的 [领域任务]`
+- **Baseline Pathology**: *Promiscuous Reward Hacking* / *Prior-Dominated Calibration Drift*.
+- **Academic Translation**: Background-Contrastive Specificity Steering / Differential Affinity Calibration.
 
-### 3. Dropped Tokens / Skipped Steps / Cached Intermediate Features (砍了 Token、跳步或做了 Cache)
-- **Perceptual Economy Motif ("选择性注意 / Cognitive Budget")**:
-  - *Hook*: Humans don't re-render every static background pixel or re-derive obvious arithmetic; they allocate slow deliberation strictly to high-uncertainty moments.
-  - *Disease in Baselines*: *Uniform Perceptual Redundancy* / *Compute-Blind Execution*.
-  - *Academic Translation*: Salience-Aware Attention Bottleneck / Adaptive Cognitive Budgeting / Uncertainty-Gated Computation.
-- **Biological Reflex vs. Deliberation ("快慢思考 / System 1 vs System 2")**:
-  - *Hook*: Spinal reflexes handle routine trajectory continuation; cortical deliberation wakes up only when surprise spikes.
-  - *Academic Translation*: Dual-Process Hierarchical Dispatch / Surprise-Triggered Deliberation.
+### 3. Perturbation / Shake Consistency Probe (微扰动自洽检验)
+- **Intuition Principle**: Valid physical or logical equilibria lie in stable **attractor basins** that recover from tiny perturbations, whereas brittle hallucinations collapse immediately when nudged.
+- **1-Line Headlines**: `让模型学会区分真稳态与脆弱幻觉` OR `基于微扰动一致性的 [领域筛选/验证]`
+- **Baseline Pathology**: *Brittle Point-Solution Hallucination* / *Static Score Illusion*.
+- **Academic Translation**: Attractor-Basin Probing / Perturbation-Resilient Verification.
 
-### 4. Sliced / Cropped / Reweighted Training Data (切了片段、改了 Loss 权重或课程顺序)
-- **Scaffolding Motif ("脚手架教学 / Zone of Proximal Development")**:
-  - *Hook*: You don't teach someone to recover from a fall by restarting the marathon from mile zero; you reset them 2 seconds before the stumble.
-  - *Disease in Baselines*: *Credit-Assignment Dilution* / *Full-Trajectory Misattribution*.
-  - *Academic Translation*: Curriculum Boundary Reset / Local Causal Credit Attribution / Progress-Aware Alignment.
-- **Immunology / Adversarial Inoculation ("疫苗接种 / Controlled Exposure")**:
-  - *Hook*: Controlled micro-failures during training inoculate the policy against real-world distribution shock.
-  - *Academic Translation*: Perturbation-Inoculated Policy Refinement.
+### 4. Fixed Scalar / Token / Activation Conditioning (固定高分锚点 / 隐层微调)
+- **Intuition Principle**: Under perturbation or drift, a persistent **goal-directed prior** stabilizes behavior toward valid target manifolds without altering underlying motor/reasoning circuitry.
+- **1-Line Headlines**: `让模型学会在偏移后回归目标流形` OR `基于激活/条件引导的零训练 [领域控制]`
+- **Baseline Pathology**: *Perturbation-Induced Goal Drift* / *Unanchored Rollout Divergence*.
+- **Academic Translation**: Constant High-Value Conditioning / Non-Intrusive Activation Steering.
 
-### 5. Added a Simple Verification / Retry / Rollback Loop (加了二次检查或重试回滚)
-- **Metacognition Motif ("内省与知错能改 / Self-Monitoring")**:
-  - *Hook*: Competence isn't never failing—it's detecting drift before collapse and executing a bounded local repair.
-  - *Disease in Baselines*: *Unmonitored Open-Loop Commitment* / *Irreversible Execution Blindness*.
-  - *Academic Translation*: Closed-Loop Metacognitive Auditing / Pre-Commit Sanity Verification / Bounded Self-Correction.
+### 5. Selective Skipping / Feature Caching / Entropy Triage (按需计算 / 局部聚焦)
+- **Intuition Principle**: Intelligent systems allocate deliberation asymmetrically—reusing stable background context while concentrating computation strictly on **high-uncertainty transitions**.
+- **1-Line Headlines**: `让模型学会按需分配计算与注意力` OR `基于不确定性门控的 [领域加速/聚焦]`
+- **Baseline Pathology**: *Uniform Perceptual Redundancy* / *Compute-Blind Over-Simulation*.
+- **Academic Translation**: Salience-Aware Compute Allocation / Surprise-Gated Temporal Caching.
 
-### 6. Combined Two Existing Outputs / Ensembled / Residual Connection (加了个残差或简单融合)
-- **Sensory Integration / Priors ("直觉先验 + 精细修正")**:
-  - *Hook*: Humans combine fast coarse intuition (global gist) with sparse local precision feedback rather than re-learning motor physics from scratch.
-  - *Academic Translation*: Coarse-to-Fine Prior Residualization / Dual-Granularity Grounding.
+### 6. Pre-Commit Verification / Invariant Projection (提交前边界校验 / 守恒投影)
+- **Intuition Principle**: Reliable execution separates fast proposal from lightweight **physical/invariant sanity checking** before irreversible commitment.
+- **1-Line Headlines**: `让模型学会行动前做物理边界自检` OR `基于守恒/安全校验的 [领域闭环]`
+- **Baseline Pathology**: *Stateless Sandbox Blindness* / *Long-Horizon Invariant Drift*.
+- **Academic Translation**: Pre-Commit Invariant Verification / Manifold-Constrained Projection.

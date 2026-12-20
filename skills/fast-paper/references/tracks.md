@@ -47,7 +47,7 @@ Present this menu verbatim (or adapted via an interactive selector):
 | ID | Sub-Track | What It Actually Is | Current Paradigm Blind Spot (痛点靶子) |
 | :--- | :--- | :--- | :--- |
 | **4A** | **Molecular Design & Drug Discovery** | Multi-objective lead optimization, pocket generation, retrosynthesis | Optimizes surrogate metrics into synthetically dead or non-drug-like chemical corners |
-| **4B** | **Protein & Biomolecular Engineering** | Structure/binder design, antibody/enzyme optimization, dynamics | Static-crystal obsession; ignores conformational ensembles and multi-state dynamics |
+| **4B** | **Protein & Biomolecular Engineering** | All-atom co-folding (Boltz/AF3), multimodal pLMs (ESM3), binder design | Irreversible denoising error lock-in, promiscuous binding reward hacking, and brittle single-pass hallucinations |
 | **4C** | **Materials, PDE & AI Scientist** | Neural operators, autonomous lab loops, scientific hypothesis agents | Long-rollout conservation drift; ungrounded hypothesis sprawl without falsification economy |
 
 ### 5. Core ML, Representation & Systems
