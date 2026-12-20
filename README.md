@@ -4,7 +4,7 @@
 
 针对现有大型科研 Skill（如强制多轮 preflight、十几个子 Skill 互调、早期过强合规审查的框架）**太重、防御性太强、容易扼杀灵感**的问题，`Fast Paper` 反其道而行之：
 
-- **强迫先读最近三大会（ICLR / ICML / NeurIPS）10 篇 OpenReview 论文**：通过内置零依赖脚本实时拉取最新顶会已接收论文的摘要、TL;DR 与审稿意见，确保方向贴紧当前顶会口味，绝不闭门造车。
+- **先读最近三大会（ICLR / ICML / NeurIPS）10 篇 OpenReview 论文（只做背景校准）**：通过内置零依赖脚本实时拉取最新顶会已接收论文，用来了解当前流行底座、命题颗粒度和审稿口味，**不改写也不硬蹭某篇具体顶会论文**，保证新点子独立干净。
 - **前 95% 全力做「偏置归纳（Biased Induction）」**：支持推理 Hook 或 1–3 天轻量后训练（LoRA / SFT / DPO / GRPO / 条件 Token），将其锚定到**严肃、学术且一眼能懂的认知/物理直觉**上。
 - **最后 5% 才放行「60 秒 Reviewer #2 磨刀石」**：守住底线（**不造假数据、不虚构论文或指标**）并给出一行同等算力/数据的防反杀对照实验。
 
@@ -13,7 +13,7 @@
 ## 核心准则（Calibration Rules）
 
 1. **轻量后训练与推理上限（不强求 training-free）**：允许 1–3 天可跑完的 LoRA / SFT / DPO / GRPO (RLVR) / 条件 Token / 失败恢复数据构造 + 推理引导，拒绝从头预训练千亿底座。
-2. **强制先读三大会 10 篇 OpenReview 论文**：脑暴与写 Pitch 前先运行 `scripts/fetch_openreview.py`，跨 ICLR、ICML、NeurIPS 实读 10 篇同赛道论文与审稿意见。
+2. **强制先读三大会 10 篇 OpenReview 论文（只校准风向，不做缝合补丁）**：脑暴前先运行 `scripts/fetch_openreview.py` 跨 ICLR、ICML、NeurIPS 大致了解同赛道最近 10 篇研究与审稿人关注点；产出方向本身保持独立原创，不做“把某篇已有论文 A 改成 A+”的小修小补。
 3. **直觉严肃且普世**：能直接写进 NeurIPS / ICML / ICLR / Nature Computational Science 摘要的科学/认知直觉——既不用油腻口语段子，也不堆砌冷僻黑话。
 4. **候选一句话锋利输出**：每个方向选项固定二选一（越短越锋利）：
    - `让模型学会 [核心直觉能力]`

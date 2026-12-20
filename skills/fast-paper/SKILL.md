@@ -27,11 +27,14 @@ cognitive or physical paradigm.
    foundation models: e.g., **LoRA / SFT / DPO / GRPO (RLVR) / Value-Conditioned
    Tokens / Small Adapters / Failure-Recovery Data Engines + Inference Hooks**.
    Avoid full backbone pretraining from scratch.
-2. **Mandatory OpenReview 3-Conference Grounding (强迫先读三大会 10 篇)**:
+2. **Mandatory OpenReview 3-Conference Calibration (强迫先读三大会 10 篇，但只做风向校准)**:
    Before proposing new ideas or writing a Pitch Card, you MUST fetch and read
    **10 recent OpenReview papers across ICLR, ICML, and NeurIPS** in the user's
    chosen sub-track via [fetch_openreview.py](./scripts/fetch_openreview.py).
-   Never fabricate paper titles, ratings, or links from memory.
+   Use them strictly as **background calibration** (to absorb current frontier
+   tasks, base models, framing style, and reviewer taste)—**do NOT frame new
+   ideas as incremental patches, rewrites, or extensions of a specific retrieved
+   paper**. Never fabricate paper titles, ratings, or links from memory.
 3. **Serious, Universal Intuition (严肃且一眼懂)**: Intuition anchors must be
    dignified cognitive, scientific, or physical principles worthy of NeurIPS,
    ICML, ICLR, or Nature Computational Science. Forbid both colloquial memes/slang
@@ -76,23 +79,22 @@ permitted, fall back to web search across `site:openreview.net` for ICLR, ICML,
 and NeurIPS so 10 real recent papers are still read.)*
 
 Read the retrieved titles, venues, abstracts/TL;DRs, and reviewer notes, then
-output a compact **OpenReview 10-Paper Meta Pulse (3 bullets + cited list)**:
-- **What's Actually Winning**: Common lightweight deltas (LoRA/DPO/RL/token/cache) appearing in the 10 papers.
-- **Winning Narrative Pattern**: How accepted posters/spotlights frame simple deltas into intuitions.
+output a compact **OpenReview 10-Paper Meta Pulse (3 bullets + collapsible list)**:
+- **What's Actually Winning**: Common frontier tasks, base models, and lightweight deltas in the 10 papers.
+- **Winning Narrative Pattern**: How accepted papers elevate simple deltas into serious intuitions.
 - **Live Reviewer Traps**: Recurring objections from the retrieved OpenReview reviews.
-- **10 Papers Read**: Put the numbered list (`Title` + `Venue` + `OpenReview URL` + 1-line essence) inside a compact collapsible `<details>` block so the main flow stays scannable.
+- **10 Papers Read**: Put the numbered list (`Title` + `Venue` + `OpenReview URL` + 1-line essence) inside a compact collapsible `<details>` block. Use this pulse strictly to calibrate frontier context and taste—never to write "Paper X++" patches.
 
-### Step 3: Lock or Brainstorm Lightweight Angles (锁定极简改动 / 脑暴候选)
+### Step 3: Lock or Brainstorm Standalone Lightweight Angles (独立脑暴，不改写现有论文)
 
 - If the user **already brought a trick/diff**: Distill their **Lightweight Delta**
-  and **Real Win** in 2 plain lines, then calibrate it against the 10 OpenReview
-  papers (noting closest neighbors to differentiate from) and move to Step 4.
+  and **Real Win** in 2 plain lines, then run Biased Induction in Step 4.
 - If the user **needs ideas**: Consult [domain_angles.md](./references/domain_angles.md)
-  and synthesize **3–10 ultra-sharp candidates** directly anchored to specific
-  gaps or cross-pollinations in the 10 OpenReview papers (explicitly naming which
-  paper's limitation or protocol each candidate extends)—each obeying Calibration
-  Rules 1, 3, and 4 (`让模型学会...` OR `基于...的...` + 1 short line stating the
-  lightweight training/inference work).
+  and synthesize **3–10 fresh, standalone candidates** rooted directly in the
+  sub-track's core problem and human intuition (using the 10 OpenReview papers
+  solely as background frontier awareness, NOT as papers to modify or patch)—each
+  obeying Calibration Rules 1, 3, and 4 (`让模型学会...` OR `基于...的...` +
+  1 short line stating the lightweight training/inference work).
 
 ### Step 4: Biased Induction & 1-Page Pitch Card (偏置归纳与一页杀招)
 
@@ -103,8 +105,8 @@ output ONE compact Pitch Card:
 1. **Bias Anchor Summary (3 bullets max)**:
    - **Intuition Anchor**: Serious cognitive/physical principle (1 sentence).
    - **Baseline Pathology**: Vivid structural disease name.
-   - **Weakness Judo + OpenReview Edge**: Why lightweight intervention beats heavy
-     retraining AND how it differs from the closest of the 10 OpenReview papers.
+   - **Weakness Judo**: Why this lightweight intervention works as a clean,
+     self-contained principle without heavy retraining from scratch.
 2. **3 Title Candidates**: 1 punchy question/principle title + 2 crisp mechanism titles.
 3. **4-Sentence Abstract Blueprint** (venue-ready English): Assumption → Pathology
    → *"Inspired by [Intuition], we propose [ACRONYM], which [honest lightweight delta]..."* → Outcome.
@@ -112,10 +114,10 @@ output ONE compact Pitch Card:
    (Foundation backbone + 1 highlighted lightweight hook/token/adapter + 1 conceptual manifold visual) → Right (Closed-loop outcome).
 5. **MVE Minimum Viable Evidence**:
    - **1 Smoking-Gun Diagnostic Plot**: The visual that proves the intuition.
-   - **3+1 Minimal Ablation Table**: Full | `w/o Core Hook` | `w/o Steering/Reward` | `Equal-Budget Naive Control` (explicitly matching compute/oracle calls against the closest OpenReview baseline so reviewers cannot say *"just more data / LoRA / inference budget!"*).
+   - **3+1 Minimal Ablation Table**: Full | `w/o Core Hook` | `w/o Steering/Reward` | `Equal-Budget Naive Control` (kills *"just more data / LoRA / inference budget!"*).
 
 ### Step 5: 60-Second Reviewer #2 Whetstone (结尾两行防翻车)
 
-End with strictly TWO short lines grounded in the live OpenReview critiques:
+End with strictly TWO short lines calibrated to current reviewer standards:
 - **Fatal Question**: The sharpest *"Isn't this just [X]?"* a current ICLR/ICML/NeurIPS reviewer will raise.
 - **Judo Counter**: 1-sentence factual defense backed by Row 4 of the MVE table.

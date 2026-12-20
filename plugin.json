@@ -1,7 +1,7 @@
 {
   "name": "fast-paper",
   "displayName": "Fast Paper (偏置归纳快科研)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Fast-research skill that turns minimal engineering deltas into top-tier AI paper pitches via two-stage track selection and biased human-intuition induction.",
   "author": {
     "name": "Xingqiao Lin",
