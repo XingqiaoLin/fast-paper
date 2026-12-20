@@ -39,12 +39,14 @@ cognitive or physical paradigm.
    dignified cognitive, scientific, or physical principles worthy of NeurIPS,
    ICML, ICLR, or Nature Computational Science. Forbid both colloquial memes/slang
    and obscure niche textbook jargon.
-4. **Razor-Sharp 1-Line Candidates (越短越锋利)**: Present every candidate angle
-   as **1 crisp headline** using either format (OR—never force both into one
-   sentence):
+4. **Razor-Sharp 1-Line Candidates (越短越锋利，直给大白话)**: Present every
+   candidate angle as **1 crisp headline** using either format (OR—never force
+   both into one sentence):
    - **Format A**: `让模型学会 [核心直觉能力]`
    - **Format B**: `基于 [极简新机制] 的 [当前赛道任务]`
-   Followed by **1 single plain sentence** describing the concrete lightweight change.
+   Followed by **STRICTLY ONE short plain spoken sentence** (~25–35 Chinese
+   characters or ~15–20 English words) explaining what actually changes—NO
+   multi-clause jargon stacking (e.g., *"把撞歪的失败构象留作恢复样本，加一个条件 Token 轻量微调，让模型偏了能自己拉回来。"*).
 5. **Truthful Mechanism, Ambitious Framing**: Never invent metrics, results, or
    code behavior. Save reviewer skepticism strictly for the final step.
 

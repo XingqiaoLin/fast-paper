@@ -72,15 +72,16 @@ no from-scratch pretraining). Pair with live papers from `scripts/fetch_openrevi
 ## 4. AI4Science
 
 ### 4A. Molecular Design & Drug Discovery
-- **让模型学会从“合成失败与低活性分子”中反向纠偏** — Construct recovery trajectories from high-docking/unsynthesizable failures to valid edits and lightly SFT/LoRA condition generation.
-- **基于脱靶对比偏好对齐的高选择性分子设计** — Build `(target-selective vs. promiscuous high-score)` preference pairs and run lightweight DPO on 3D pocket or Mol-LLM generators.
-- **让模型学会“只改关键基团”的克制型先导优化** — Train Mol-LLM with edit-distance-penalized GRPO over Matched Molecular Pairs (MMPs).
+- **让模型学会避开高分不可合成死角** — 把“高对接分但难合成”的失败骨架留作恢复样本，加条件 Token 轻量微调让模型偏了能自己拉回来。
+- **基于脱靶对比对齐的高选择性分子设计** — 用“专一结合 vs. 粘谁都高分”的成对样本做轻量 DPO 对齐，直接压掉非特异性伪高分。
+- **让模型学会只改关键基团的克制型优化** — 基于匹配分子对（MMP）跑带编辑步数惩罚的轻量 RL，避免一优化就重写整条分子。
 - **Control to beat**: `Equal-Oracle Rejection Sampling` & `Linear Scalarized RL`.
 
 ### 4B. Protein & Biomolecular Engineering
-- **让模型学会途中自我纠偏** — Train a small clash/confidence progress signal on Boltz/AF3 diffusion trajectories to trigger mid-trajectory backtracking and recovery.
-- **基于脱靶对比对齐的蛋白结合体特异性设计** — Fine-tune ESM3/binder generators with lightweight contrastive DPO against promiscuous decoy complexes.
-- **让模型学会在构象微扰下保持稳定结合** — Fine-tune final co-folding/design layers with small coordinate-perturbation consistency on `<30%` seq-ID splits.
+- **让模型学会从失败构象里自主纠偏** — 把共折叠撞歪的失败构象留作恢复样本，加一个进度条件 Token 轻量微调，让模型偏了能自己拉回来。
+- **基于脱靶对比对齐的高选择性蛋白设计** — 用“专一结合 vs. 粘谁都高分”的成对样本跑一轮轻量 DPO，直接压掉非特异性伪高分。
+- **让模型学会只精修出错的局部残基** — 把打分低的几个位点标出来喂回模型，用轻量 RL 微调它只改问题残基，不再整条推翻重来。
+- **基于微变形构象增强的抗漂移 Binder 设计** — 把静态靶标轻微抖出几个构象当增强数据，加轻量 LoRA 让同一条序列在微变形下也能稳结合。
 - **Control to beat**: `Equal-NFE Multi-Seed Best-of-N` on `<30%` sequence-identity splits.
 
 ### 4C. Materials, PDE & AI Scientist Loops
