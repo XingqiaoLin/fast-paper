@@ -80,7 +80,7 @@ output a compact **OpenReview 10-Paper Meta Pulse (3 bullets + cited list)**:
 - **What's Actually Winning**: Common lightweight deltas (LoRA/DPO/RL/token/cache) appearing in the 10 papers.
 - **Winning Narrative Pattern**: How accepted posters/spotlights frame simple deltas into intuitions.
 - **Live Reviewer Traps**: Recurring objections from the retrieved OpenReview reviews.
-- **10 Papers Read**: Compact numbered list (`Title` + `Venue` + `OpenReview URL`) so the user can verify every reference.
+- **10 Papers Read**: Put the numbered list (`Title` + `Venue` + `OpenReview URL` + 1-line essence) inside a compact collapsible `<details>` block so the main flow stays scannable.
 
 ### Step 3: Lock or Brainstorm Lightweight Angles (锁定极简改动 / 脑暴候选)
 
@@ -88,9 +88,11 @@ output a compact **OpenReview 10-Paper Meta Pulse (3 bullets + cited list)**:
   and **Real Win** in 2 plain lines, then calibrate it against the 10 OpenReview
   papers (noting closest neighbors to differentiate from) and move to Step 4.
 - If the user **needs ideas**: Consult [domain_angles.md](./references/domain_angles.md)
-  and synthesize **3–10 ultra-sharp candidates** informed by the 10 OpenReview
-  papers—each obeying Calibration Rules 1, 3, and 4 (`让模型学会...` OR
-  `基于...的...` + 1 short line stating the lightweight training/inference work).
+  and synthesize **3–10 ultra-sharp candidates** directly anchored to specific
+  gaps or cross-pollinations in the 10 OpenReview papers (explicitly naming which
+  paper's limitation or protocol each candidate extends)—each obeying Calibration
+  Rules 1, 3, and 4 (`让模型学会...` OR `基于...的...` + 1 short line stating the
+  lightweight training/inference work).
 
 ### Step 4: Biased Induction & 1-Page Pitch Card (偏置归纳与一页杀招)
 
@@ -110,7 +112,7 @@ output ONE compact Pitch Card:
    (Foundation backbone + 1 highlighted lightweight hook/token/adapter + 1 conceptual manifold visual) → Right (Closed-loop outcome).
 5. **MVE Minimum Viable Evidence**:
    - **1 Smoking-Gun Diagnostic Plot**: The visual that proves the intuition.
-   - **3+1 Minimal Ablation Table**: Full | `w/o Core Hook` | `w/o Steering/Reward` | `Equal-Budget Naive Control` (kills *"just more data / LoRA / compute!"*).
+   - **3+1 Minimal Ablation Table**: Full | `w/o Core Hook` | `w/o Steering/Reward` | `Equal-Budget Naive Control` (explicitly matching compute/oracle calls against the closest OpenReview baseline so reviewers cannot say *"just more data / LoRA / inference budget!"*).
 
 ### Step 5: 60-Second Reviewer #2 Whetstone (结尾两行防翻车)
 

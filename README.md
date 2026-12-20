@@ -90,4 +90,7 @@ cp -R fast-paper/skills/fast-paper ~/.claude/skills/fast-paper
 
 ```bash
 python3 skills/fast-paper/scripts/fetch_openreview.py --track 4A --total 10 --with-reviews 3
+python3 skills/fast-paper/scripts/fetch_openreview.py --track 4B --total 10 --with-reviews 3
 ```
+
+支持全部内置子赛道代号（`1A`–`1D`、`2A`–`2D`、`3A`–`3C`、`4A`–`4C`、`5A`–`5B`），也可直接传入 `--query "your keywords"` 检索任意交叉方向在最近 ICLR / ICML / NeurIPS 的 10 篇已接收论文与真实审稿意见。

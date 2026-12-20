@@ -1,4 +1,6 @@
 import unittest
+from unittest import mock
+import urllib.error
 import pathlib
 import sys
 
@@ -23,6 +25,13 @@ class TestFetchOpenReview(unittest.TestCase):
 
     def test_candidate_years(self) -> None:
         self.assertEqual(fo._candidate_years(2026), [2026, 2025])
+
+    def test_collect_papers_surfaces_network_errors(self) -> None:
+        err = urllib.error.URLError("blocked by policy")
+        with mock.patch.object(fo, "_search_openreview", side_effect=err):
+            with self.assertRaises(RuntimeError) as ctx:
+                fo.collect_papers("protein design", total=10, base_year=2026)
+        self.assertIn("blocked by policy", str(ctx.exception))
 
 
 if __name__ == "__main__":

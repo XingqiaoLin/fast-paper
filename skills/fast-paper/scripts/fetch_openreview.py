@@ -36,7 +36,7 @@ SUBTRACK_DEFAULT_QUERIES: dict[str, str] = {
     "3B": "flow matching video diffusion caching editing",
     "3C": "autonomous driving VLA 3D spatial reasoning",
     "4A": "molecular design drug discovery optimization",
-    "4B": "protein design co-folding structure ESM Boltz",
+    "4B": "protein design inverse folding co-folding binder structure",
     "4C": "neural operator PDE materials scientific discovery",
     "5A": "KV cache speculative decoding LLM inference",
     "5B": "synthetic data selection continual learning collapse",
@@ -102,19 +102,21 @@ def _fetch_conference_papers(
     target_count: int,
     base_year: int | None = None,
     allow_submitted: bool = False,
-) -> tuple[str, list[dict[str, Any]]]:
+) -> tuple[str, list[dict[str, Any]], list[str]]:
     """Fetch accepted papers for one conference, falling back from current to prior year."""
+    errors: list[str] = []
     for year in _candidate_years(base_year):
         group = f"{conf}.cc/{year}/Conference"
         try:
             notes = _search_openreview(query, group=group, source="forum", limit=max(target_count * 4, 15))
-        except urllib.error.HTTPError:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+            errors.append(f"{group}: {exc}")
             continue
         accepted = [n for n in notes if _is_accepted_submission(n, allow_submitted=allow_submitted)]
         if accepted:
             accepted.sort(key=_venue_priority)
-            return group, accepted[:target_count]
-    return f"{conf}.cc", []
+            return group, accepted[:target_count], errors
+    return f"{conf}.cc", [], errors
 
 
 def _fetch_reviews_for_paper(title: str, group: str, forum_id: str, max_reviews: int = 2) -> list[dict[str, Any]]:
@@ -183,8 +185,9 @@ def collect_papers(
     """Collect up to `total` accepted papers across ICLR, ICML, and NeurIPS."""
     quotas = allocate_quotas(total, len(CONFERENCES))
     pools: list[tuple[str, list[dict[str, Any]]]] = []
+    all_errors: list[str] = []
     for conf in CONFERENCES:
-        group, notes = _fetch_conference_papers(
+        group, notes, errors = _fetch_conference_papers(
             conf,
             query=query,
             target_count=total,
@@ -192,6 +195,7 @@ def collect_papers(
             allow_submitted=allow_submitted,
         )
         pools.append((group, notes))
+        all_errors.extend(errors)
 
     selected: list[tuple[str, dict[str, Any]]] = []
     seen_ids: set[str] = set()
@@ -220,6 +224,9 @@ def collect_papers(
                     continue
                 seen_ids.add(fid)
                 selected.append((group, note))
+
+    if not selected and all_errors:
+        raise RuntimeError("; ".join(all_errors[:3]))
 
     results: list[dict[str, Any]] = []
     for idx, (group, note) in enumerate(selected[:total]):
