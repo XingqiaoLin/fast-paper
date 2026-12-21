@@ -83,12 +83,13 @@ papers (`Title` + `Venue` + `URL` + 1-line essence). Never fabricate citations.
 - **If user brought a trick**: Distill the lightweight delta in 2 plain lines
   and test whether a **Weaponize / Two-Stage / Dial** reframe sharpens its
   story before moving to Step 4.
-- **If user needs ideas**: Consult [intuition_motifs.md](./references/intuition_motifs.md)
-  and [domain_angles.md](./references/domain_angles.md), and output **3–8
-  standalone candidates** spanning ALL FOUR **Anti-Stiffness Operators** (mark
-  no bloated sub-labels, just let the ideas visibly span *Weaponize / Broad-First
-  / Dial / Contrarian*!). Strictly enforce Rule 5 (`1 headline + 1 short plain
-  sentence`).
+- **If user needs ideas**: Consult [intuition_motifs.md](./references/intuition_motifs.md),
+  [domain_angles.md](./references/domain_angles.md), and match the exact tone
+  and brevity of [protein_anti_stiffness_examples.md](./examples/protein_anti_stiffness_examples.md).
+  Output **3–8 standalone candidates** spanning ALL FOUR **Anti-Stiffness
+  Operators** (without bloated sub-labels, just letting the ideas naturally
+  cover *Weaponize / Broad-First / Dial / Contrarian*). Strictly enforce Rule 5
+  (`1 headline + 1 short plain sentence`).
 
 ### Step 4: Biased Induction & 1-Page Pitch Card
 
