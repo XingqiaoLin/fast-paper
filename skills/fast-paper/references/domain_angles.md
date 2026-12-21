@@ -1,102 +1,89 @@
-# Domain-Specific Fast-Paper Playbook (全赛道 2026 轻量前沿杀招库)
+# Domain-Specific Anti-Stiffness Playbook (全赛道反死板杀招库)
 
-Candidates mix **lightweight post-training (LoRA / SFT / DPO / GRPO / Value
-Tokens / Small Adapters)** and **inference hooks** (1–3 days of realistic work,
-no from-scratch pretraining). Pair with live papers from `scripts/fetch_openreview.py`.
+Each domain spans **Weaponize / Broad-First / Tunable Dial / Contrarian**
+operators. Keep candidate phrasing to **1 crisp headline + 1 short plain
+spoken sentence (~25–35 Chinese characters)**.
 
 ---
 
 ## 1. Embodied AI & Robotics
 
 ### 1A. VLA (Vision-Language-Action)
-- **让模型学会在动作漂移后自我纠偏** — Build a failure-recovery slice data engine, add a progress-aware value token, and lightly fine-tune VLA so constant `v=1.0` at inference steers recovery.
-- **基于局部失败回退微调的 VLA 鲁棒操作** — Collect slip-to-recovery sub-trajectories and run lightweight LoRA conditioning to rewind unstable action chunks.
-- **Control to beat**: `Naive Failure SFT` (proving raw failure data hurts without recovery alignment).
+- **让模型学会从失败碰撞里自我拉回** — 把抓空打滑的失败片段留作恢复教材，加个条件 Token 轻量微调，偏了能自己捡回来。
+- **让模型学会用微抖试探脱困** — 遇到卡死僵局时不再死扛单一动作，轻量微调出小幅试探性抖动，像人拧卡住的钥匙一样探出活路。
+- **基于“谨慎度旋钮”的具身动作控制** — 加一个速度/保守度条件 Token 微调，空旷处快走、靠近易碎物自动切精细慢动作。
 
 ### 1B. WAM (World Action Models)
-- **让模型学会只推演关键接触瞬间** — Add a lightweight contact-surprise gate + LoRA adapter so video-action diffusion caches static approach frames and allocates full steps to contact.
-- **基于潜在物理状态对齐的世界动作模型加速** — Fine-tune a small temporal bridge projecting sparse video foresight directly into high-frequency action chunks.
-- **Control to beat**: `Uniform Stride Caching` at matched control frequency.
+- **让模型学会用“模糊脑补”代替逐像素推演** — 只在接触物体瞬间算高清视频预测，平时用轻量潜特征模糊带过，把控频拉高数倍。
+- **基于反向物理预测的具身动作校验** — 不光让世界模型预测下一帧，加轻量反向微调让它倒推动作合不合理，先验错再真动。
 
 ### 1C. RUA (Robot-Use Agents / Code-as-Policy)
-- **让模型学会记住物理执行教训** — Maintain a failure-signature memory of ROS 2 hardware faults and lightly fine-tune / condition planner selection on repaired action patterns.
-- **基于物理边界预检的具身代码智能体** — Pair coding-agent planning with a lightweight learned or kinematic pre-execution feasibility check before robot actuation.
-- **Control to beat**: `Pure Text Reflexion` (showing ungrounded text retries fail under physical drift).
+- **让模型学会用物理试错替代盲目写代码** — 遇到未知硬件先发几条轻量试探动作摸清实际边界，再根据反馈写正式控制脚本。
+- **让模型学会主动丢弃过时环境记忆** — 硬件状态变了就清掉旧轨迹缓存，用轻量规则微调防止智能体拿过时成功经验硬套新场景。
 
 ### 1D. Manipulation & Sim2Real RL
-- **基于触觉扰动一致性微调的灵巧操作迁移** — Add lightweight feature-perturbation consistency adaptation on top of pretrained visuomotor policies without full domain randomization retraining.
-- **Control to beat**: `Equal-Budget Uniform Domain Randomization`.
+- **把仿真噪声武器化为触觉探索先验** — 不再一味平滑传感器噪声，用轻量微调把微扰转化为接触摩擦估计信号直接赋能真机迁移。
 
 ---
 
 ## 2. LLM Reasoning, Agents & Post-Training
 
 ### 2A. Agentic Workflows & Computer-Use
-- **让模型学会沉淀可执行避坑规则** — Distill repeated tool failures into compact structured rules and run lightweight SFT/DPO so agents respect invariants without dumping long logs.
-- **基于状态差分微调的长程智能体控制** — Train a lightweight LoRA policy over DOM/terminal state-change diffs rather than full raw trajectory histories.
-- **Control to beat**: `Raw Trajectory RAG / Reflexion`.
+- **让模型学会主动遗忘过时工具轨迹** — 定期淘汰低效历史上下文并做轻量策略微调，防止长程智能体越记越多反而被旧坑带偏。
+- **基于“先大胆试错再收敛规则”的智能体进化** — 前几轮允许高探索试跑，随后把反复撞墙的模式提炼成极简硬约束条件注入后续动作。
 
 ### 2B. Test-Time Scaling & RLVR Reasoning
-- **让模型学会在恰当时刻终止冗余推理** — Fine-tune with length-calibrated GRPO/RLVR conditioned on step convergence so easy tasks halt early without hurting hard problems.
-- **基于关键分叉回溯的推理预算分配** — Use a small process-value head to branch/resample solely at high-entropy reasoning pivots.
-- **Control to beat**: `Fixed Token Budget` & `Naive Length Penalty`.
+- **把“过度思考”变成可调推理旋钮** — 加一个思考预算条件 Token 做轻量 RL 微调，简单题一句话秒答，难题才展开长链推导。
+- **让模型学会在思路走死时主动换道** — 不只在长链末尾看对错，用轻量过程奖励微调它在连续两步卡壳时直接换另一条证明思路。
 
 ### 2C. Memory, RAG & Context Engineering
-- **让模型学会主动遗忘低效历史记忆** — Train a lightweight utility scorer via outcome feedback to prune stale context entries rather than relying on FIFO/recency.
-- **Control to beat**: `Equal-Capacity FIFO / Summary`.
+- **让模型学会故意“模糊压缩”陈旧记忆** — 旧记忆不删也不全留，轻量微调出只保留因果结论的摘要记忆，避免检索细节噪音污染。
 
 ### 2D. Alignment, Steering & Efficiency
-- **基于对比方向条件微调的零侵入对齐** — Combine contrastive activation extraction with a tiny rank-4 LoRA steering adapter to stabilize refusal/helpfulness trade-offs.
-- **Control to beat**: `Standard Prompting` & `Full-Layer SFT`.
+- **把拒绝与顺从做成可调安全旋钮** — 用轻量对比 LoRA 把原本死板的一刀切安全对齐改成连续强度拨盘，按场景调节谨慎度。
 
 ---
 
 ## 3. Multimodal & Computer Vision
 
 ### 3A. MLLM & Visual Reasoning
-- **让模型学会先定位细节再做视觉推理** — Use lightweight RLVR/SFT to train a crop-then-answer policy that zooms into high-uncertainty regions under a fixed visual token budget.
-- **基于对照去先验微调的视觉幻觉抑制** — Run lightweight contrastive preference tuning pairing real visual grounding against language-prior hallucinations.
-- **Control to beat**: `Uniform High-Res Tiling` at matched visual tokens.
+- **让模型学会先略读再局部“盯细节”** — 全图先用极少低清特征扫一遍，只对拿不准的角落自动触发高清局部重看再回答。
+- **把语言先验幻觉改成受控反事实对照** — 不再纯靠规则封堵语言猜测，轻量微调模型先故意想出纯文本猜法再对照画面把假想剪掉。
 
 ### 3B. Image / Video Diffusion & Flow Matching
-- **基于运动显著性蒸馏的流匹配视频加速** — Distill/fine-tune a lightweight temporal router that skips redundant static patches while preserving dynamic motion flow.
-- **让模型学会在生成中段纠偏构图** — Fine-tune a mid-step spatial consistency condition token that triggers bounded backtracking when object layout drifts.
-- **Control to beat**: `Equal-NFE Uniform Step Reduction / TeaCache`.
+- **让模型学会把早期画歪的布局局部擦掉重描** — 生成中段发现主体位置歪了，只锁住背景对局部微加噪重绘，不必整张重算。
+- **基于“想象自由度旋钮”的视频生成控制** — 用一个约束权重 Token 轻量微调，需要严格物理一致就拧紧、需要创意变形就拧松。
 
 ### 3C. 3D / 4D Spatial & Autonomous Driving
-- **基于风险瞬间的端到端驾驶重聚焦** — Train a lightweight safety-salience gate inside driving VLAs to allocate dense multi-view tokens strictly during occlusion/interaction spikes.
-- **Control to beat**: `Fixed-Rate Keyframe Sampling` on corner-case splits.
+- **让模型学会优先记住“差点出事”的边界帧** — 驾驶数据里平路全跳过，用轻量微调让端到端模型重点吃透接近碰撞后拉回的险情片段。
 
 ---
 
 ## 4. AI4Science
 
 ### 4A. Molecular Design & Drug Discovery
-- **让模型学会避开高分不可合成死角** — 把“高对接分但难合成”的失败骨架留作恢复样本，加条件 Token 轻量微调让模型偏了能自己拉回来。
-- **基于脱靶对比对齐的高选择性分子设计** — 用“专一结合 vs. 粘谁都高分”的成对样本做轻量 DPO 对齐，直接压掉非特异性伪高分。
-- **让模型学会只改关键基团的克制型优化** — 基于匹配分子对（MMP）跑带编辑步数惩罚的轻量 RL，避免一优化就重写整条分子。
-- **Control to beat**: `Equal-Oracle Rejection Sampling` & `Linear Scalarized RL`.
+- **让模型学会“先强结合再剪枝成药”** — 难靶标一步找齐好药太难；先生成高亲和但略显粗糙的分子骨架，再微调几步局部改写修剪合成性。
+- **基于“成药-活性可调旋钮”的先导优化** — 加一个偏好权重 Token 轻量微调，早期先导发现拧向高活性探索，后期优化拧向高溶解易合成。
+- **让模型学会从失败高分分子里自主纠偏** — 把对接高分但难合成的分子留作教材，加条件 Token 轻量微调让模型踩坑后能自己改回来。
+- **让模型学会保留关键母核只做外科微调** — 从匹配分子对做轻量 RL 微调，惩罚多余编辑，逼模型只改一两个最要命的取代基。
 
 ### 4B. Protein & Biomolecular Engineering
-- **让模型学会从失败构象里自主纠偏** — 把共折叠撞歪的失败构象留作恢复样本，加一个进度条件 Token 轻量微调，让模型偏了能自己拉回来。
-- **基于脱靶对比对齐的高选择性蛋白设计** — 用“专一结合 vs. 粘谁都高分”的成对样本跑一轮轻量 DPO，直接压掉非特异性伪高分。
-- **让模型学会只精修出错的局部残基** — 把打分低的几个位点标出来喂回模型，用轻量 RL 微调它只改问题残基，不再整条推翻重来。
-- **基于微变形构象增强的抗漂移 Binder 设计** — 把静态靶标轻微抖出几个构象当增强数据，加轻量 LoRA 让同一条序列在微变形下也能稳结合。
-- **Control to beat**: `Equal-NFE Multi-Seed Best-of-N` on `<30%` sequence-identity splits.
+- **让模型学会高粘性蛋白设计（缺陷武器化）** — 把传统极力压制的“广谱高粘附”特性专门对齐强化，面向通用捕获标签、广谱中和与生物胶水。
+- **让模型学会“先粘住再变专一”的进化结合** — 难靶标先用低约束生成高粘性结合雏形稳稳挂住表面，再用轻量微调靠少数突变剪掉脱靶粘性。
+- **基于“可编程粘性旋钮”的蛋白设计** — 加一个粘性条件 Token 轻量微调，拧高长出广谱多靶点胶水蛋白，拧低收拢成高特异靶向药。
+- **让模型学会保留“适度松弛”适配动态靶标** — 不一味追求极高静态自信分，用微扰构象增强做轻量 LoRA，保留能随靶标呼吸形变的柔性结合能力。
+- **让模型学会只精修出错的局部残基** — 把结构打分暴露的问题位点标出来喂回模型，用轻量 RL 微调它只改这几个位点，不动其余骨架。
 
 ### 4C. Materials, PDE & AI Scientist Loops
-- **基于守恒律正则微调的长程 PDE 神经算子推演** — Add a lightweight conservation-invariant projection + short-rollout fine-tuning step to eliminate multi-step drift.
-- **让模型学会优先证伪高风险科学假设** — Train an AI-scientist planner via outcome-weighted preference tuning to rank experiments by falsification value per lab cost.
-- **Control to beat**: `Post-hoc Smoothing` / `Unconstrained Hypothesis Search` at equal oracle calls.
+- **让模型学会优先找“最容易证伪”的实验** — 不让科研 Agent 只挑看起来会成功的方案，用轻量偏好微调专挑最能一锤定音推翻错误假设的实验。
+- **基于物理守恒投影的长程 PDE 稳定推演** — 每跑几步就把神经网络预测场轻量拉回能量与质量守恒子空间，加短序列微调消除长期漂移。
 
 ---
 
 ## 5. Core ML, Representation & Systems
 
 ### 5A. Inference Systems & Speculative Decoding
-- **基于语义贡献预测的自适应 KV 缓存保留** — Train a tiny 2-layer head predicting future token entropy contribution to guide KV eviction beyond raw attention sums.
-- **Control to beat**: `H2O / StreamingLLM` at identical KV VRAM budget on reasoning tasks.
+- **把推理草稿模型的“错误猜测”变成缓存加速信号** — 不直接扔掉被拒绝的草稿 Token，从中提取局部困惑度信息动态调节下一轮投机步长。
 
 ### 5B. Data-Centric, Synthetic Data & Continual Learning
-- **基于跨代分歧校准的高价值合成数据筛选** — Train a lightweight reference-disagreement scorer to curate synthetic loops without recursive collapse.
-- **Control to beat**: `Perplexity Filtering` & `Random Mixing` at equal token count.
+- **让模型学会故意保留适量“边界分歧样本”防退化** — 合成数据循环里不只挑高置信完美样本，专挑新旧模型意见最分裂的样本做混合微调防塌缩。
